@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Lost Item – Smart Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Owner: Person B -->
+  <header>
+    <h1>Smart Lost &amp; Found</h1>
+    <nav>
+      <a href="index.html">Report Lost Item</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="found-items.html">Found Items</a>
+      <a href="tests.html">Tests</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Report a Lost Item</h2>
+    <!-- TODO (Person B): lost item form: category, description, colour, brand, location, date/time -->
+    <form id="lostItemForm"></form>
+    <p id="formMessage"></p>
+  </main>
+
+  <!-- Keep this script order on every page, or functions will be undefined -->
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/dataAccess.js"></script>
+  <script src="js/matchingRule.js"></script>
+  <script src="js/matchController.js"></script>
+  <script src="js/notificationController.js"></script>
+  <script src="js/reportController.js"></script>
+  <script src="js/reportForm.js"></script>
+</body>
+</html>
