@@ -5,6 +5,9 @@ const MatchingRule = {
   minSupportingMatches: 2,   // keep the threshold here, don't hard-code 2 elsewhere
   dateToleranceHours: 24,
 
-  // TODO: isSufficientlySimilar(match): match.supportingMatchCount() >= minSupportingMatches
-  isSufficientlySimilar(match) {}
+  // Used to decide if a potential match has enough supporting details.
+  // The category must already be the same, so we only count the extra details.
+  isSufficientlySimilar(match) {
+    return match.supportingMatchCount() >= this.minSupportingMatches;
+  }
 };
