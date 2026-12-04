@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
   <!-- Owner: Person B -->
   <header>
     <h1>Smart Lost &amp; Found</h1>
@@ -20,9 +21,89 @@
 
   <main>
     <h2>Report a Lost Item</h2>
-    <!-- TODO (Person B): lost item form: category, description, colour, brand, location, date/time -->
-    <form id="lostItemForm"></form>
-    <p id="formMessage"></p>
+    <p>Tell us what you lost. If a matching item is found, we'll let you know.</p>
+
+    <!-- Lost item form -->
+    <form id="lostItemForm" class="card" novalidate>
+      <div class="field">
+        <label for="category">Category *</label>
+        <select id="category" name="category">
+          <option value="">Choose a category</option>
+          <option value="Wallet">Wallet</option>
+          <option value="Phone">Phone</option>
+          <option value="Keys">Keys</option>
+          <option value="Bag">Bag</option>
+          <option value="Laptop">Laptop</option>
+          <option value="Clothing">Clothing</option>
+          <option value="ID Card">ID Card</option>
+        </select>
+      </div>
+
+      <!-- Item description -->
+      <div class="field">
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="3" placeholder="What does it look like? Any marks or stickers?"></textarea>
+      </div>
+
+      <!-- Field row 1 -->
+      <div class="field-row">
+
+        <div class="field">
+          <label for="colour">Colour</label>
+          <select id="colour" name="colour">
+            <option value="">Not sure</option>
+            <option value="Black">Black</option>
+            <option value="White">White</option>
+            <option value="Grey">Grey</option>
+            <option value="Silver">Silver</option>
+            <option value="Gold">Gold</option>
+            <option value="Red">Red</option>
+            <option value="Orange">Orange</option>
+            <option value="Yellow">Yellow</option>
+            <option value="Green">Green</option>
+            <option value="Blue">Blue</option>
+            <option value="Purple">Purple</option>
+            <option value="Pink">Pink</option>
+            <option value="Brown">Brown</option>
+            <option value="Multicolour">Multicolour</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input type="text" id="brand" name="brand" placeholder="e.g. Nike">
+        </div>
+
+      </div>
+
+      <!-- Field row 2 -->
+      <div class="field-row">
+
+        <div class="field">
+          <label for="location">Where did you lose it?</label>
+          <select id="location" name="location">
+            <option value="">Not sure</option>
+            <option value="Library">Library</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Gym">Gym</option>
+            <option value="Parking Lot">Parking Lot</option>
+            <option value="Lecture Hall A">Lecture Hall A</option>
+            <option value="Student Centre">Student Centre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="approxDateTime">When did you lose it approximately?</label>
+          <input type="datetime-local" id="approxDateTime" name="approxDateTime">
+        </div>
+
+      </div>
+
+      <p class="note">* Required. Leaving the other fields blank is fine, but more details give better matches.</p>
+
+      <button type="submit" class="submit-btn">Report lost item</button>
+    </form>
+
   </main>
 
   <!-- Keep this script order on every page, or functions will be undefined -->
