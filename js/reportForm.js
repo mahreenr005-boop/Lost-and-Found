@@ -3,6 +3,13 @@
 // On submit: build ONE details object and call ReportController.submitLostReport(user, details)
 
 const form = document.getElementById("lostItemForm");
+const formMessage = document.getElementById("formMessage");
+
+// Shows an error under one field
+const showError = (field, text) => {
+  document.getElementById(field + "Error").textContent = text;
+  form[field].classList.toggle("invalid", text !== "");
+};
 
 form.addEventListener("submit", (event) => {
   event.preventDefault(); // stops the page from reloading
@@ -16,6 +23,32 @@ form.addEventListener("submit", (event) => {
     location: form.location.value,
     approxDateTime: form.approxDateTime.value
   };
+
+  // Clear anything left over from the last attempt
+  showError("category", "");
+  showError("description", "");
+  formMessage.textContent = "";
+  formMessage.className = "";
+
+  // Check the required fields
+  let isValid = true;
+
+  if (details.category === "") {
+    showError("category", "Choose a category.");
+    isValid = false;
+  }
+  
+  if (details.description === "") {
+    showError("description", "Describe the item.");
+    isValid = false;
+  }
+
+  // Show the error message
+  if (!isValid) {
+    formMessage.textContent = "Please fill in the required fields.";
+    formMessage.className = "error-message";
+    return;
+  }
 
   console.log(details); // temporary, just allows us to check the values in the browser console
 });
