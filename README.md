@@ -21,7 +21,8 @@ A potential match is only a suggestion. It does not prove ownership (Business Ru
    Location **Library**, Date/time **2026-12-01 15:30** -> submit -> open **Notifications**.
 4. To run the tests, open `tests.html` (this resets the demo data).
 
-On an iPhone, open the hosted link (GitHub Pages) instead of the file.
+Live version (GitHub Pages): https://mahreenr005-boop.github.io/Lost-and-Found/
+On a phone, open this link instead of the file.
 Data is stored in the browser's localStorage, so each device/browser has its own data.
 
 ## Folder Structure
@@ -80,7 +81,7 @@ Run `tests.html`. Observed results from the latest run:
 ## Team
 | Member | Part |
 |---|---|
-| Person A | Data layer (storage, seed data, entities, data access, schema) |
-| Person B | Screens and styling |
-| Person C | Matching logic and tests |
-| Person D | Controllers, README, integration |
+| Mahreen Rahman (Person A) | Data layer (storage, seed data, entities, data access, schema) |
+| Ali Fareed (Person B) | Screens and styling |
+| Hana Khan (Person C) | Matching logic and tests |
+| Steven Lu (Person D) | Controllers, README, integration |
