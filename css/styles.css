@@ -160,3 +160,23 @@ input:focus, select:focus, textarea:focus {
   color: #b3261e;
 }
 
+/* Found items */
+.item {
+  margin-bottom: 16px;
+}
+
+.item h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+}
+
+.item-description {
+  margin: 0 0 8px;
+}
+
+.item-details {
+  margin: 0;
+  font-size: 14px;
+  color: #5a6b73;
+}
+
