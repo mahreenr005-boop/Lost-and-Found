@@ -1,4 +1,4 @@
--- Owner: Person A
+
 -- Shows what the real database would look like, not used in the prototype
 
 CREATE TABLE Organization (

@@ -1,4 +1,4 @@
-// Owner: Person A
+
 
 const Storage = {
   // Used to identify each type of data saved

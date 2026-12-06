@@ -1,4 +1,4 @@
-// Owner: Person D
+
 // NotificationController: follows the sequence diagram.
 // Real delivery (email/SMS) is SIMULATED: the notification is saved, and sendToContact
 // only records which contact the message "would be" sent to.

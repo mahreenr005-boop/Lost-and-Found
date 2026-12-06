@@ -1,4 +1,4 @@
-// Owner: Person C
+
 // Runs the test scenarios and shows PASS/FAIL in tests.html.
 // Each scenario resets the demo data first so results are repeatable.
 // NOTE: running these tests resets the demo data (the page resets it again at the end).
@@ -51,7 +51,7 @@ const TESTS = [
       return {
         expected: "1 Pending match with F-0001 (brand, colour, location) and 1 notification 'Possible match found...' for the lost reporter",
         observed: countMatches() + " match(es) saved, matched: [" + (matches[0] ? matches[0].matchedAttributes.join(", ") : "none") +
-          "]; " + notes.length + " notification(s)" + (noteOk ? "" : " (notification missing/wrong: needs Person D's notifyPotentialMatch)"),
+          "]; " + notes.length + " notification(s)" + (noteOk ? "" : " (notification missing or wrong)"),
         pass: matchOk && noteOk
       };
     }
@@ -142,7 +142,7 @@ const TESTS = [
         validSaved = 0;
       }
       return {
-        expected: "Invalid form: error and nothing saved. Valid form: exactly 1 report saved (needs Person D's submitLostReport)",
+        expected: "Invalid form: error and nothing saved. Valid form: exactly 1 report saved",
         observed: "Invalid form saved " + savedInvalid + " report(s), error reported: " + errorShown +
           "; valid form saved " + validSaved + " report(s)",
         pass: savedInvalid === 0 && errorShown && validSaved === 1
@@ -172,7 +172,7 @@ const TESTS = [
         const hasItems = text.indexOf("F-0001") !== -1 || text.toLowerCase().indexOf("wallet") !== -1;
         done({
           expected: "Found items are listed with public details only (no serial numbers or unique markings)",
-          observed: leaked.length === 0 ? (hasItems ? "No private details shown" : "Page lists no items yet (needs Person B)") :
+          observed: leaked.length === 0 ? (hasItems ? "No private details shown" : "Page lists no items yet") :
             "Leaked: " + leaked.join(", "),
           pass: leaked.length === 0 && hasItems
         });

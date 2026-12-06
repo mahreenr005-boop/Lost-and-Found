@@ -1,4 +1,4 @@
-// Owner: Person D
+
 // ReportController: follows the sequence diagram.
 // submitLostReport(user, details): validate -> save -> findCandidates -> runMatching
 // Returns { success: true, report, matches } or { success: false, errors: { field: message } }

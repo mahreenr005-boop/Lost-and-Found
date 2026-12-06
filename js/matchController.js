@@ -1,4 +1,4 @@
-// Owner: Person C
+
 // MatchController: follows the sequence diagram.
 // Rule: same category AND at least 2 of brand / colour / location / date (within 24h).
 // A blank detail = unknown = does NOT count as a match.

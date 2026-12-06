@@ -1,4 +1,4 @@
-// Owner: Person A
+
 
 // Used to update an item if it already exists, or add it if it is new
 function saveInList(key, item, idField) {

@@ -1,4 +1,4 @@
-// Owner: Person B
+
 // Page script for found-items.html (public details only, FR8 + FR10).
 // Serial numbers and unique markings (the "receipt") are never shown here.
 

@@ -1,4 +1,4 @@
-// Owner: Person A
+
 
 // Main report class used by both lost and found reports
 class ItemReport {

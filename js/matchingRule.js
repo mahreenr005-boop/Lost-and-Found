@@ -1,4 +1,4 @@
-// Owner: Person C
+
 // MatchingRule from Design Class Diagram 1 (see DDR-1).
 
 const MatchingRule = {

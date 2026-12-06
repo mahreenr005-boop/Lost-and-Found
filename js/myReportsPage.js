@@ -1,4 +1,4 @@
-// Owner: Person B
+
 // Page script for my-reports.html (MyReportsPage, FR9): the user's own lost reports and status.
 
 const reportList = document.getElementById("reportList");

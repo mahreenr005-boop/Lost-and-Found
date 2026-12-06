@@ -1,4 +1,4 @@
-// Owner: Person A
+
 
 const SEED_DATA = {
   // Fake users for the demo

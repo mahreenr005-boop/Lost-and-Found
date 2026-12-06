@@ -1,4 +1,4 @@
-// Owner: Person B
+
 // Page script for notifications.html.
 // Lists the current user's notifications (newest first) with the possible-match details.
 
