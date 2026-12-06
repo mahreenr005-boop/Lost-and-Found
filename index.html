@@ -15,7 +15,6 @@
       <a href="index.html" class="nav-btn">Report Lost Item</a>
       <a href="notifications.html" class="nav-btn">Notifications</a>
       <a href="found-items.html" class="nav-btn">Found Items</a>
-      <a href="tests.html" class="nav-btn">Tests</a>
     </div>
   </header>
 
@@ -37,12 +36,14 @@
           <option value="Clothing">Clothing</option>
           <option value="ID Card">ID Card</option>
         </select>
+        <p class="error-text" id="categoryError"></p>
       </div>
 
       <!-- Item description -->
       <div class="field">
         <label for="description">Description *</label>
         <textarea id="description" name="description" rows="3" placeholder="What does it look like? Any marks or stickers?"></textarea>
+        <p class="error-text" id="descriptionError"></p>
       </div>
 
       <!-- Field row 1 -->
@@ -104,6 +105,10 @@
       <button type="submit" class="submit-btn">Report lost item</button>
     </form>
 
+    <p id="formMessage"></p>
+
+    <div class="footer"></div>
+    <a href="tests.html" class="nav-btn">Developer: Tests & Results</a>
   </main>
 
   <!-- Keep this script order on every page, or functions will be undefined -->
