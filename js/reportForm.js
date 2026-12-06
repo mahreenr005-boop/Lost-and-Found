@@ -23,20 +23,20 @@ const showConfirmation = (result) => {
   formMessage.textContent = "";
 
   const title = document.createElement("strong");
-  title.textContent = "Report " + result.report.reportNumber + " saved.";
+  title.textContent = "Got it! Your report " + result.report.reportNumber + " is saved.";
   formMessage.append(title);
 
   const text = document.createElement("p");
   if (result.matches.length > 0) {
-    text.textContent = "Good news: we found " + result.matches.length +
-      " possible match" + (result.matches.length > 1 ? "es" : "") + " for your item.";
+    text.textContent = "Good news, something might be yours! We found " + result.matches.length +
+      " possible match" + (result.matches.length > 1 ? "es" : "") + ".";
     const link = document.createElement("a");
     link.href = "notifications.html";
     link.className = "inline-link";
-    link.textContent = " View notifications";
+    link.textContent = " Take a look";
     text.append(link);
   } else {
-    text.textContent = "No matching found items yet. We'll compare your report with new found items.";
+    text.textContent = "Nothing matches just yet, but your report is safely saved.";
   }
   formMessage.append(text);
   formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -68,7 +68,7 @@ form.addEventListener("submit", (event) => {
       if (result.errors[f]) { showError(f, result.errors[f]); }
     });
     formMessage.className = "error-message";
-    formMessage.textContent = result.errors.user || "Please fix the highlighted fields.";
+    formMessage.textContent = result.errors.user || "Almost there! Just fix the highlighted fields.";
     const firstBad = form.querySelector(".invalid");
     if (firstBad) { firstBad.focus(); }
     return;

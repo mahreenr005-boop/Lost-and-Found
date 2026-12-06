@@ -8,6 +8,10 @@ const ReportController = {
   // Fields the user must fill in. A blank brand/colour/location/date is "unknown" for matching.
   REQUIRED_FIELDS: ["category", "description"],
   FIELD_LABELS: { category: "Category", description: "Description" },
+  FIELD_MESSAGES: {
+    category: "Pick a category so we know what to look for.",
+    description: "Tell us a little about the item."
+  },
 
   getUserId(user) {
     if (!user) { return ""; }
@@ -32,16 +36,16 @@ const ReportController = {
     const clean = this.normalizeDetails(details);
 
     if (this.getUserId(user) === "") {
-      errors.user = "You must be signed in to submit a report.";
+      errors.user = "Please sign in first so we know who to tell.";
     }
     for (let i = 0; i < this.REQUIRED_FIELDS.length; i++) {
       const field = this.REQUIRED_FIELDS[i];
       if (clean[field] === "") {
-        errors[field] = this.FIELD_LABELS[field] + " is required.";
+        errors[field] = this.FIELD_MESSAGES[field] || (this.FIELD_LABELS[field] + " is required.");
       }
     }
     if (clean.approxDateTime !== "" && isNaN(Date.parse(clean.approxDateTime))) {
-      errors.approxDateTime = "Date/time is not a valid date.";
+      errors.approxDateTime = "That date and time doesn't look right. Mind checking it?";
     }
     return { valid: Object.keys(errors).length === 0, errors: errors };
   },

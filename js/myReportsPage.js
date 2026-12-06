@@ -10,11 +10,11 @@ const show = (value) => (value === "" || value === undefined ? "Not specified" :
 if (myReports.length === 0) {
   const empty = document.createElement("p");
   empty.className = "empty-message";
-  empty.textContent = "You haven't reported anything yet.";
+  empty.textContent = "Nothing here yet. Lost something?";
   const link = document.createElement("a");
   link.href = "index.html";
   link.className = "inline-link";
-  link.textContent = " Report a lost item";
+  link.textContent = " Tell us about it";
   empty.append(link);
   reportList.append(empty);
 }

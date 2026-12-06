@@ -25,12 +25,12 @@ const render = () => {
   });
 
   foundItemList.textContent = "";
-  resultCount.textContent = items.length + " item" + (items.length === 1 ? "" : "s") + " shown";
+  resultCount.textContent = "Showing " + items.length + " item" + (items.length === 1 ? "" : "s");
 
   if (items.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-message";
-    empty.textContent = "No found items match your search.";
+    empty.textContent = "Nothing matches that search. Try fewer words or a different category.";
     foundItemList.append(empty);
     return;
   }
@@ -63,7 +63,7 @@ const render = () => {
 
     const privacy = document.createElement("p");
     privacy.className = "privacy-note";
-    privacy.textContent = "Private identifying details are kept by staff for ownership verification.";
+    privacy.textContent = "Staff keep a few private details back to confirm the real owner.";
 
     card.append(head, description, chips, privacy);
     foundItemList.append(card);

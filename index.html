@@ -14,7 +14,7 @@
       <span class="brand-mark" aria-hidden="true">&#128269;</span>
       <h1>Smart Lost &amp; Found</h1>
     </div>
-    <p class="tagline">Report what you lost. We'll tell you when it turns up.</p>
+    <p class="tagline">Lost something? Tell us about it and we'll keep an eye out for you.</p>
     <nav class="nav-bar" aria-label="Main menu">
       <a href="index.html" class="nav-btn active" aria-current="page">Report Lost Item</a>
       <a href="my-reports.html" class="nav-btn">My Reports</a>
@@ -25,13 +25,13 @@
 
   <main>
     <section class="steps" aria-label="How it works">
-      <div class="step"><span class="step-num">1</span><p>Report what you lost</p></div>
-      <div class="step"><span class="step-num">2</span><p>We compare it with found items</p></div>
-      <div class="step"><span class="step-num">3</span><p>You get a "possible match" notice</p></div>
+      <div class="step"><span class="step-num">1</span><p>Tell us what you lost</p></div>
+      <div class="step"><span class="step-num">2</span><p>We check it against what's been handed in</p></div>
+      <div class="step"><span class="step-num">3</span><p>You get a heads-up if something looks right</p></div>
     </section>
 
-    <h2>Report a Lost Item</h2>
-    <p class="lead">Tell us what you lost. If a matching item has been found, we'll let you know.</p>
+    <h2>Tell us what you lost</h2>
+    <p class="lead">The more you can tell us, the better. If something that looks like yours has been handed in, we'll let you know.</p>
 
     <form id="lostItemForm" class="card" novalidate>
       <div class="field">
@@ -45,7 +45,7 @@
 
       <div class="field">
         <label for="description">Description *</label>
-        <textarea id="description" name="description" rows="3" placeholder="What does it look like? Any marks or stickers?" required></textarea>
+        <textarea id="description" name="description" rows="3" placeholder="What does it look like? Scratches, stickers, anything that stands out?" required></textarea>
         <p class="error-text" id="descriptionError" role="alert"></p>
       </div>
 
@@ -66,20 +66,20 @@
           <select id="location" name="location"><option value="">Not sure</option><option value="Library">Library</option><option value="Cafeteria">Cafeteria</option><option value="Gym">Gym</option><option value="Parking Lot">Parking Lot</option><option value="Lecture Hall A">Lecture Hall A</option><option value="Student Centre">Student Centre</option></select>
         </div>
         <div class="field">
-          <label for="approxDateTime">When did you lose it? (approx.)</label>
+          <label for="approxDateTime">Roughly when did you lose it?</label>
           <input type="datetime-local" id="approxDateTime" name="approxDateTime">
           <p class="error-text" id="approxDateTimeError" role="alert"></p>
         </div>
       </div>
 
-      <p class="note">* Required. Everything else is optional, but more details give better matches.</p>
-      <button type="submit" class="submit-btn">Report lost item</button>
+      <p class="note">Only category and description are required, but every extra detail helps us find yours.</p>
+      <button type="submit" class="submit-btn">Submit my lost item</button>
     </form>
 
     <div id="formMessage" role="status" aria-live="polite"></div>
 
     <footer class="site-footer">
-      <p>Prototype for ITEC 4010. Email notifications are simulated.</p>
+      <p>A prototype for ITEC 4010. Emails are simulated, so nothing is actually sent.</p>
       <a href="tests.html" class="dev-link">Developer: Test Results</a>
       <button type="button" class="dev-link" style="background:none;border:none;text-decoration:underline;cursor:pointer;" onclick="Storage.resetDemoData(); alert('The demo data has been reset');">Reset Demo Data</button>
     </footer>

@@ -15,7 +15,7 @@ const notifications = NotificationDataAccess.findByRecipient(currentUser.userId)
 if (notifications.length === 0) {
   const empty = document.createElement("li");
   empty.className = "empty-message";
-  empty.textContent = "No notifications yet. Report a lost item and we'll tell you when a match is found.";
+  empty.textContent = "Nothing here yet. If something turns up that might be yours, it'll show up here.";
   notificationList.append(empty);
 }
 
@@ -42,13 +42,11 @@ notifications.forEach((notification) => {
     const lost = ReportDataAccess.findByNumber(match.lostReportNumber);
     const detail = document.createElement("p");
     detail.className = "notification-detail";
-    let text = "Your report " + match.lostReportNumber +
-      (lost ? " (" + lost.category + ")" : "") +
-      " may match found item " + match.foundReportNumber +
-      (found ? " (" + found.category + " found at " + (found.location || "an unknown location") + ")" : "") + ". ";
-    text += "Matching details: " + listLabels(match.matchedAttributes) + ".";
+    let text = "Your report " + match.lostReportNumber + " looks a lot like found item " + match.foundReportNumber +
+      (found ? ", a " + found.category.toLowerCase() + " handed in" + (found.location ? " at the " + found.location : "") : "") + ". ";
+    text += "What lined up: " + listLabels(match.matchedAttributes) + ".";
     if (match.unknownAttributes.length > 0) {
-      text += " Not enough information to compare: " + listLabels(match.unknownAttributes) + ".";
+      text += " We couldn't compare " + listLabels(match.unknownAttributes) + ", since one of the reports left it blank.";
     }
     detail.textContent = text;
     item.append(detail);
@@ -66,7 +64,7 @@ notifications.forEach((notification) => {
   const view = document.createElement("a");
   view.href = "found-items.html";
   view.className = "link-btn";
-  view.textContent = "Browse found items";
+  view.textContent = "See found items";
   actions.append(view);
 
   if (notification.isRead === false) {
