@@ -33,5 +33,21 @@ notifications.forEach((notification) => {
   meta.textContent = new Date(notification.dateSent).toLocaleString() + " | " + status;
 
   item.append(message, meta);
+
+  // Unread notifications get a button to mark them as read
+  if (notification.isRead === false) {
+    const button = document.createElement("button");
+    button.className = "mark-read-btn";
+    button.textContent = "Mark as read";
+
+    button.addEventListener("click", () => {
+      notification.isRead = true;
+      NotificationDataAccess.save(notification);
+      location.reload(); // reloads the page so the list shows the update
+    });
+
+    item.append(button);
+  }
+  
   notificationList.append(item);
 });
