@@ -3,30 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F5C6E">
   <title>Found Items – Smart Lost &amp; Found</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <!-- Owner: Person B -->
-  <header>
-    <h1>Smart Lost &amp; Found</h1>
-    <div class="nav-bar">
-      <a href="index.html" class="nav-btn">Report Lost Item</a>
-      <a href="notifications.html" class="nav-btn">Notifications</a>
-      <a href="found-items.html" class="nav-btn">Found Items</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128269;</span>
+      <h1>Smart Lost &amp; Found</h1>
     </div>
+    <p class="tagline">Report what you lost. We'll tell you when it turns up.</p>
+    <nav class="nav-bar" aria-label="Main menu">
+      <a href="index.html" class="nav-btn">Report Lost Item</a>
+      <a href="my-reports.html" class="nav-btn">My Reports</a>
+      <a href="notifications.html" class="nav-btn">Notifications</a>
+      <a href="found-items.html" class="nav-btn active" aria-current="page">Found Items</a>
+    </nav>
   </header>
 
   <main>
     <h2>Found Items</h2>
-    <p>Items that have been found and are waiting to be claimed. Some details may be hidden for privacy and security.</p>
+    <p class="lead">Items that have been handed in and are waiting to be claimed. Some details are hidden for privacy and security.</p>
 
-    <div id="foundItemList">
-      <!-- Filled out by foundItemsPage.js -->
-    </div>
+    <form class="card filters" id="filterForm" onsubmit="return false">
+      <div class="field">
+        <label for="filterText">Search</label>
+        <input type="search" id="filterText" placeholder="e.g. black, Nike, library">
+      </div>
+      <div class="field">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory"><option value="">All categories</option><option value="Wallet">Wallet</option><option value="Phone">Phone</option><option value="Keys">Keys</option><option value="Bag">Bag</option><option value="Laptop">Laptop</option><option value="Clothing">Clothing</option><option value="ID Card">ID Card</option></select>
+      </div>
+    </form>
+    <p id="resultCount" class="note" role="status" aria-live="polite"></p>
+    <div id="foundItemList"></div>
 
-    <div class="footer"></div>
-    <a href="tests.html" class="nav-btn">Developer: Tests & Results</a>
+    <footer class="site-footer">
+      <p>Prototype for ITEC 4010. Email notifications are simulated.</p>
+      <a href="tests.html" class="dev-link">Developer: Test Results</a>
+    </footer>
   </main>
 
   <!-- Keep this script order on every page, or functions will be undefined -->

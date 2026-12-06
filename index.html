@@ -3,112 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F5C6E">
   <title>Report a Lost Item – Smart Lost &amp; Found</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-
   <!-- Owner: Person B -->
-  <header>
-    <h1>Smart Lost &amp; Found</h1>
-    <div class="nav-bar">
-      <a href="index.html" class="nav-btn">Report Lost Item</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128269;</span>
+      <h1>Smart Lost &amp; Found</h1>
+    </div>
+    <p class="tagline">Report what you lost. We'll tell you when it turns up.</p>
+    <nav class="nav-bar" aria-label="Main menu">
+      <a href="index.html" class="nav-btn active" aria-current="page">Report Lost Item</a>
+      <a href="my-reports.html" class="nav-btn">My Reports</a>
       <a href="notifications.html" class="nav-btn">Notifications</a>
       <a href="found-items.html" class="nav-btn">Found Items</a>
-    </div>
+    </nav>
   </header>
 
   <main>
-    <h2>Report a Lost Item</h2>
-    <p>Tell us what you lost. If a matching item is found, we'll let you know.</p>
+    <section class="steps" aria-label="How it works">
+      <div class="step"><span class="step-num">1</span><p>Report what you lost</p></div>
+      <div class="step"><span class="step-num">2</span><p>We compare it with found items</p></div>
+      <div class="step"><span class="step-num">3</span><p>You get a "possible match" notice</p></div>
+    </section>
 
-    <!-- Lost item form -->
+    <h2>Report a Lost Item</h2>
+    <p class="lead">Tell us what you lost. If a matching item has been found, we'll let you know.</p>
+
     <form id="lostItemForm" class="card" novalidate>
       <div class="field">
         <label for="category">Category *</label>
-        <select id="category" name="category">
+        <select id="category" name="category" required>
           <option value="">Choose a category</option>
-          <option value="Wallet">Wallet</option>
-          <option value="Phone">Phone</option>
-          <option value="Keys">Keys</option>
-          <option value="Bag">Bag</option>
-          <option value="Laptop">Laptop</option>
-          <option value="Clothing">Clothing</option>
-          <option value="ID Card">ID Card</option>
+          <option value="Wallet">Wallet</option><option value="Phone">Phone</option><option value="Keys">Keys</option><option value="Bag">Bag</option><option value="Laptop">Laptop</option><option value="Clothing">Clothing</option><option value="ID Card">ID Card</option>
         </select>
-        <p class="error-text" id="categoryError"></p>
+        <p class="error-text" id="categoryError" role="alert"></p>
       </div>
 
-      <!-- Item description -->
       <div class="field">
         <label for="description">Description *</label>
-        <textarea id="description" name="description" rows="3" placeholder="What does it look like? Any marks or stickers?"></textarea>
-        <p class="error-text" id="descriptionError"></p>
+        <textarea id="description" name="description" rows="3" placeholder="What does it look like? Any marks or stickers?" required></textarea>
+        <p class="error-text" id="descriptionError" role="alert"></p>
       </div>
 
-      <!-- Field row 1 -->
       <div class="field-row">
-
         <div class="field">
           <label for="colour">Colour</label>
-          <select id="colour" name="colour">
-            <option value="">Not sure</option>
-            <option value="Black">Black</option>
-            <option value="White">White</option>
-            <option value="Grey">Grey</option>
-            <option value="Silver">Silver</option>
-            <option value="Gold">Gold</option>
-            <option value="Red">Red</option>
-            <option value="Orange">Orange</option>
-            <option value="Yellow">Yellow</option>
-            <option value="Green">Green</option>
-            <option value="Blue">Blue</option>
-            <option value="Purple">Purple</option>
-            <option value="Pink">Pink</option>
-            <option value="Brown">Brown</option>
-            <option value="Multicolour">Multicolour</option>
-          </select>
+          <select id="colour" name="colour"><option value="">Not sure</option><option value="Black">Black</option><option value="White">White</option><option value="Grey">Grey</option><option value="Silver">Silver</option><option value="Gold">Gold</option><option value="Red">Red</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Green">Green</option><option value="Blue">Blue</option><option value="Purple">Purple</option><option value="Pink">Pink</option><option value="Brown">Brown</option><option value="Multicolour">Multicolour</option></select>
         </div>
-
         <div class="field">
           <label for="brand">Brand</label>
-          <input type="text" id="brand" name="brand" placeholder="e.g. Nike">
+          <input type="text" id="brand" name="brand" placeholder="e.g. Nike" autocomplete="off">
         </div>
-
       </div>
 
-      <!-- Field row 2 -->
       <div class="field-row">
-
         <div class="field">
           <label for="location">Where did you lose it?</label>
-          <select id="location" name="location">
-            <option value="">Not sure</option>
-            <option value="Library">Library</option>
-            <option value="Cafeteria">Cafeteria</option>
-            <option value="Gym">Gym</option>
-            <option value="Parking Lot">Parking Lot</option>
-            <option value="Lecture Hall A">Lecture Hall A</option>
-            <option value="Student Centre">Student Centre</option>
-          </select>
+          <select id="location" name="location"><option value="">Not sure</option><option value="Library">Library</option><option value="Cafeteria">Cafeteria</option><option value="Gym">Gym</option><option value="Parking Lot">Parking Lot</option><option value="Lecture Hall A">Lecture Hall A</option><option value="Student Centre">Student Centre</option></select>
         </div>
-
         <div class="field">
-          <label for="approxDateTime">When did you lose it approximately?</label>
+          <label for="approxDateTime">When did you lose it? (approx.)</label>
           <input type="datetime-local" id="approxDateTime" name="approxDateTime">
+          <p class="error-text" id="approxDateTimeError" role="alert"></p>
         </div>
-
       </div>
 
-      <p class="note">* Required. Leaving the other fields blank is fine, but more details give better matches.</p>
-
+      <p class="note">* Required. Everything else is optional, but more details give better matches.</p>
       <button type="submit" class="submit-btn">Report lost item</button>
     </form>
 
-    <p id="formMessage"></p>
+    <div id="formMessage" role="status" aria-live="polite"></div>
 
-    <div class="footer"></div>
-    <a href="tests.html" class="nav-btn">Developer: Tests & Results</a>
+    <footer class="site-footer">
+      <p>Prototype for ITEC 4010. Email notifications are simulated.</p>
+      <a href="tests.html" class="dev-link">Developer: Test Results</a>
+    </footer>
   </main>
 
   <!-- Keep this script order on every page, or functions will be undefined -->
