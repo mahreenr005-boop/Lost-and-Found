@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F5C6E">
+  <title>My Reports – Smart Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Owner: Person B -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128269;</span>
+      <h1>Smart Lost &amp; Found</h1>
+    </div>
+    <p class="tagline">Report what you lost. We'll tell you when it turns up.</p>
+    <nav class="nav-bar" aria-label="Main menu">
+      <a href="index.html" class="nav-btn">Report Lost Item</a>
+      <a href="my-reports.html" class="nav-btn active" aria-current="page">My Reports</a>
+      <a href="notifications.html" class="nav-btn">Notifications</a>
+      <a href="found-items.html" class="nav-btn">Found Items</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>My Reports</h2>
+    <p class="lead">Your lost-item reports and their current status.</p>
+    <div id="reportList"></div>
+
+    <footer class="site-footer">
+      <p>Prototype for ITEC 4010. Email notifications are simulated.</p>
+      <a href="tests.html" class="dev-link">Developer: Test Results</a>
+    </footer>
+  </main>
+
+  <!-- Keep this script order on every page, or functions will be undefined -->
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/dataAccess.js"></script>
+  <script src="js/matchingRule.js"></script>
+  <script src="js/matchController.js"></script>
+  <script src="js/notificationController.js"></script>
+  <script src="js/reportController.js"></script>
+  <script src="js/myReportsPage.js"></script>
+</body>
+</html>

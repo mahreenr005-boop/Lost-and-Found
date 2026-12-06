@@ -11,6 +11,7 @@
 // 6) Found items page does not show serial numbers (FR10)
 
 const TEST_USER = { userId: "U001" };
+// NOTE: running these tests resets the demo data.
 
 // Used to make a saved lost report for a test
 function makeLost(details) {

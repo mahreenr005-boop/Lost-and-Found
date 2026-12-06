@@ -3,24 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Scenarios – Smart Lost &amp; Found</title>
+  <meta name="theme-color" content="#0F5C6E">
+  <title>Test Results – Smart Lost &amp; Found</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <!-- Owner: Person C -->
-  <header>
-    <h1>Smart Lost &amp; Found</h1>
-    <div class="nav-bar">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#128269;</span>
+      <h1>Smart Lost &amp; Found</h1>
+    </div>
+    <p class="tagline">Report what you lost. We'll tell you when it turns up.</p>
+    <nav class="nav-bar" aria-label="Main menu">
       <a href="index.html" class="nav-btn">Report Lost Item</a>
+      <a href="my-reports.html" class="nav-btn">My Reports</a>
       <a href="notifications.html" class="nav-btn">Notifications</a>
       <a href="found-items.html" class="nav-btn">Found Items</a>
-    </div>
+    </nav>
   </header>
 
   <main>
     <h2>Test Scenarios</h2>
-    <!-- TODO (Person C): run test scenarios and show PASS/FAIL -->
-    <table id="testResults"></table>
+    <p class="warning-banner"><strong>Running these tests resets the demo data.</strong></p>
+    <div class="table-wrap"><table id="testResults"></table></div>
+
+    <footer class="site-footer">
+      <p>Prototype for ITEC 4010. Email notifications are simulated.</p>
+    </footer>
   </main>
 
   <!-- Keep this script order on every page, or functions will be undefined -->

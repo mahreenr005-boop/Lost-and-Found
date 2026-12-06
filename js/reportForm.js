@@ -5,10 +5,41 @@
 const form = document.getElementById("lostItemForm");
 const formMessage = document.getElementById("formMessage");
 
-// Shows an error under one field
+// Shows (or clears) an error under one field
 const showError = (field, text) => {
-  document.getElementById(field + "Error").textContent = text;
+  const box = document.getElementById(field + "Error");
+  if (box) { box.textContent = text; }
   form[field].classList.toggle("invalid", text !== "");
+};
+
+const clearMessage = () => {
+  formMessage.textContent = "";
+  formMessage.className = "";
+};
+
+// Shows the confirmation (sequence diagram: showConfirmation(reportNo))
+const showConfirmation = (result) => {
+  formMessage.className = "success-message";
+  formMessage.textContent = "";
+
+  const title = document.createElement("strong");
+  title.textContent = "Report " + result.report.reportNumber + " saved.";
+  formMessage.append(title);
+
+  const text = document.createElement("p");
+  if (result.matches.length > 0) {
+    text.textContent = "Good news: we found " + result.matches.length +
+      " possible match" + (result.matches.length > 1 ? "es" : "") + " for your item.";
+    const link = document.createElement("a");
+    link.href = "notifications.html";
+    link.className = "inline-link";
+    link.textContent = " View notifications";
+    text.append(link);
+  } else {
+    text.textContent = "No matching found items yet. We'll compare your report with new found items.";
+  }
+  formMessage.append(text);
+  formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
 };
 
 form.addEventListener("submit", (event) => {
@@ -25,37 +56,24 @@ form.addEventListener("submit", (event) => {
   };
 
   // Clear anything left over from the last attempt
-  showError("category", "");
-  showError("description", "");
-  formMessage.textContent = "";
-  formMessage.className = "";
+  ["category", "description", "approxDateTime"].forEach((f) => showError(f, ""));
+  clearMessage();
 
-  // Check the required fields
-  let isValid = true;
+  // The controller validates (FR3) and returns errors instead of throwing
+  const user = AccountDataAccess.getCurrentUser();
+  const result = ReportController.submitLostReport(user, details);
 
-  if (details.category === "") {
-    showError("category", "Choose a category.");
-    isValid = false;
-  }
-  
-  if (details.description === "") {
-    showError("description", "Describe the item.");
-    isValid = false;
-  }
-
-  // Show the error message
-  if (!isValid) {
-    formMessage.textContent = "Please fill in the required fields.";
+  if (!result.success) {
+    ["category", "description", "approxDateTime"].forEach((f) => {
+      if (result.errors[f]) { showError(f, result.errors[f]); }
+    });
     formMessage.className = "error-message";
+    formMessage.textContent = result.errors.user || "Please fix the highlighted fields.";
+    const firstBad = form.querySelector(".invalid");
+    if (firstBad) { firstBad.focus(); }
     return;
   }
 
-  // Hand the report over to the controller
-  const user = AccountDataAccess.getCurrentUser();
-  ReportController.submitLostReport(user, details);
-
   form.reset(); // clears the form
-  formMessage.textContent = "Lost item reported! We'll notify you if a possible match is found.";
-  formMessage.className = "success-message";
-
+  showConfirmation(result);
 });
