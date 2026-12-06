@@ -50,5 +50,12 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  console.log(details); // temporary, just allows us to check the values in the browser console
+  // Hand the report over to the controller
+  const user = AccountDataAccess.getCurrentUser();
+  ReportController.submitLostReport(user, details);
+
+  form.reset(); // clears the form
+  formMessage.textContent = "Lost item reported! We'll notify you if a possible match is found.";
+  formMessage.className = "success-message";
+
 });
