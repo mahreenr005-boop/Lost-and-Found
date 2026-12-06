@@ -244,3 +244,31 @@ input:focus, select:focus, textarea:focus {
   color: #ffffff;
 }
 
+/* Styling for phones */
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .nav-bar {
+    margin-top: 24px;
+  }
+
+  .nav-btn {
+    padding: 10px 16px;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
