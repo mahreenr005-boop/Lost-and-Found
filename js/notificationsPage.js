@@ -39,11 +39,10 @@ notifications.forEach((notification) => {
   const match = MatchDataAccess.findById(notification.matchId);
   if (match !== null) {
     const found = ReportDataAccess.findByNumber(match.foundReportNumber);
-    const lost = ReportDataAccess.findByNumber(match.lostReportNumber);
     const detail = document.createElement("p");
     detail.className = "notification-detail";
     let text = "Your report " + match.lostReportNumber + " looks a lot like found item " + match.foundReportNumber +
-      (found ? ", a " + found.category.toLowerCase() + " handed in" + (found.location ? " at the " + found.location : "") : "") + ". ";
+      (found ? " (" + found.category + (found.location ? ", handed in at the " + found.location : "") + ")" : "") + ". ";
     text += "What lined up: " + listLabels(match.matchedAttributes) + ".";
     if (match.unknownAttributes.length > 0) {
       text += " We couldn't compare " + listLabels(match.unknownAttributes) + ", since one of the reports left it blank.";
